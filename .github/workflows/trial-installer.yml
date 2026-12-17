@@ -1,0 +1,41 @@
+name: Trial installer build
+
+# Builds the Windows installer on GitHub and keeps it as a downloadable workflow artifact ONLY, so it can be
+# compared with the installer that was built and tested by hand. It never creates, edits or uploads to a GitHub
+# release: it has read-only access to the repository, and nothing starts it by itself (no push, no tag).
+# Run it by hand: Actions > Trial installer build > Run workflow. See docs/RELEASING.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/public/audit.js
+      - run: node scripts/public/licenses.js
+      - run: npm run package:installer
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Set-Location release
+          Get-ChildItem PuppyWorkshop-Setup-*.exe | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Set-Content -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-trial
+          path: |
+            release/PuppyWorkshop-Setup-*.exe
+            release/SHA256SUMS.txt

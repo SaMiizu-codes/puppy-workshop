@@ -1,0 +1,80 @@
+/* ---------- files and folders dropped in: waiting to be sent, and in the user's bubbles ---------- */
+.dropped-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dropped-items--waiting {
+  padding: 8px 10px;
+  border: 2.5px dashed var(--peri);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.bubble--user .dropped-items { margin-bottom: 6px; }
+.dropped-items__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 2.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.dropped-items__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dropped-items__remove {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--berry-dark);
+  color: var(--on-accent);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- the "+" agent menu, left of the message box ---------- */
+.agent-menu { position: relative; display: flex; }
+.agent-menu__toggle { font-size: 1.5rem; font-weight: 800; min-width: 48px; }
+.agent-menu__list {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  width: min(420px, 80vw);
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 2.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 6px 0 rgba(var(--drop), 0.15);
+}
+.agent-menu__option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.agent-menu__option:hover,
+.agent-menu__option:focus-visible { background: var(--peri-soft); outline: none; }
+.agent-menu__option[aria-checked='true'] { background: var(--peri-soft); box-shadow: inset 0 0 0 2.5px var(--line); }
+.agent-menu__name { font-weight: 800; }
+.agent-menu__description { font-size: 0.82rem; color: var(--ink-soft); }

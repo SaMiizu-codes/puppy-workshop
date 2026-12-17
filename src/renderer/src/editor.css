@@ -1,0 +1,131 @@
+/* ================= the user's editor (the Files tab) ================= */
+
+/* ---------- open-file tabs: little index-card tabs ---------- */
+.editor-tabs {
+  flex: none;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0 2px 4px;
+  border-bottom: 2px dashed var(--peri-soft);
+}
+.editor-tab {
+  flex: none;
+  max-width: 220px;
+  display: flex;
+  align-items: center;
+  border: 2.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+}
+.editor-tab--current { background: var(--tint); box-shadow: 0 3px 0 rgba(var(--drop), 0.18); }
+.editor-tab__name {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 11px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.editor-tab--current .editor-tab__name { font-weight: 800; }
+.editor-tab__name:focus-visible,
+.editor-tab__close:focus-visible { outline: 3px solid var(--line); outline-offset: -2px; border-radius: 9px; }
+/* unsaved changes: a honey dot */
+.editor-tab__dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--honey);
+}
+.editor-tab__close {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 3px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.editor-tab__close:hover { background: var(--peri-soft); color: var(--ink); }
+
+/* ---------- the open file ---------- */
+.editor { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.editor__header { display: flex; align-items: center; gap: 10px; }
+.editor__titles { flex: 1; min-width: 0; }
+.editor__name { margin: 0; font-size: 1.1rem; font-weight: 800; overflow-wrap: anywhere; }
+.editor__meta { margin: 2px 0 0; font-size: 0.8rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+.editor__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.editor__note {
+  margin: 0;
+  padding: 6px 12px;
+  border: 2.5px solid var(--berry-dark);
+  border-radius: 12px;
+  background: var(--note-error-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--berry-dark);
+}
+
+/* "changed elsewhere": a honey sticky-note with her two choices */
+.editor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 2.5px solid var(--butter-deep);
+  border-radius: 14px;
+  background: var(--note-honey);
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+.editor-bar__text { flex: 1 1 320px; line-height: 1.4; font-weight: 600; }
+
+/* CodeMirror's frame; its insides are themed in editor/editor-setup.js */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--bright);
+}
+.code-editor:focus-within { box-shadow: 0 0 0 4px var(--peri-soft); }
+
+/* ---------- a file named in the puppy's reply: opens in the editor ---------- */
+.md-file {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.md-file code { text-decoration: underline dotted var(--peri-dark); text-underline-offset: 3px; }
+.md-file:hover code { background: var(--peri-soft); }
+.md-file:focus-visible { outline: 3px solid var(--peri-dark); outline-offset: 1px; border-radius: 6px; }
+
+/* ---------- small windows: name a file, or "are you sure?" ---------- */
+.name-dialog,
+.ask-dialog { width: min(480px, 92vw); display: flex; flex-direction: column; gap: 12px; }
+.name-dialog__input { font-family: 'Cascadia Code', Consolas, 'Courier New', monospace; font-size: 0.9rem; }
+.ask-dialog__detail { margin: 0; line-height: 1.45; }

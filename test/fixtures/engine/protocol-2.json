@@ -1,0 +1,1776 @@
+{
+  "note": "Recorded from Code Puppy 1.0.6 (pax 0.81.0, web protocol 2) in a disposable profile during M0; paths redacted.",
+  "snapshot": {
+    "type": "snapshot",
+    "session": {
+      "id": "c6c5d3ab-4c9e-4c77-b09b-f078d43ee8d0",
+      "title": "a (2)",
+      "workspace": "C:\\fixture\\project"
+    },
+    "items": [
+      {
+        "id": "h0",
+        "kind": "user",
+        "text": "line one\nline two\r\n\ttabbed — émoji 🐶",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": "6434aca2-f7ed-4d6f-9a2e-98372c19de30"
+      },
+      {
+        "id": "pyd_ai_tool_call_id__write_file",
+        "kind": "tool",
+        "text": "The user denied this file write, so it did not run.",
+        "name": "write_file",
+        "args": "{\"path\":\"a\",\"content\":\"a\"}",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "pyd_ai_tool_call_id__edit_file",
+        "kind": "tool",
+        "text": "The user denied this file write, so it did not run.",
+        "name": "edit_file",
+        "args": "{\"path\":\"a\"}",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "pyd_ai_tool_call_id__run_code",
+        "kind": "tool",
+        "text": "Type error in code:\nerror[unresolved-reference]: Name `a` used when not defined\n --> main.py:1:1\n  |\n1 | a\n  | ^\n\n",
+        "name": "run_code",
+        "args": "{\"code\":\"a\"}",
+        "state": "error",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "pyd_ai_3180e0795de94147ac01b451fcbfe59a",
+        "kind": "tool",
+        "text": "Type error in code:\nerror[unresolved-reference]: Name `a` used when not defined\n --> main.py:1:1\n  |\n1 | a\n  | ^\n\n",
+        "name": "run_code",
+        "args": "{\"code\":\"a\"}",
+        "state": "error",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "pyd_ai_a43ed856e35b4100906078fc22a59c34",
+        "kind": "tool",
+        "text": "Type error in code:\nerror[unresolved-reference]: Name `a` used when not defined\n --> main.py:1:1\n  |\n1 | a\n  | ^\n\n",
+        "name": "run_code",
+        "args": "{\"code\":\"a\"}",
+        "state": "error",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "pyd_ai_64bab93085554145ba5ba204466975af",
+        "kind": "tool",
+        "text": "{\"error\":\"Type error in code:\\nerror[unresolved-reference]: Name `a` used when not defined\\n --> main.py:1:1\\n  |\\n1 | a\\n  | ^\\n\\n\\n\\n`run_code` has failed several times in a row. Do not repeat the same call: check the current state and try a different approach.\"}",
+        "name": "run_code",
+        "args": "{\"code\":\"a\"}",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "h7",
+        "kind": "assistant",
+        "text": "{\"write_file\":\"The user denied this file write, so it did not run.\",\"edit_file\":\"The user denied this file write, so it did not run.\",\"run_code\":\"Type error in code:\\nerror[unresolved-reference]: Name `a` used when not defined\\n --> main.py:1:1\\n  |\\n1 | a\\n  | ^\\n\\n\\n\\n`run_code` has failed several times in a row. Do not repeat the same call: check the current state and try a different approach.\"}",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "h8",
+        "kind": "turn",
+        "outcome": "completed",
+        "error": null,
+        "usage": {
+          "input_tokens": 716,
+          "output_tokens": 200,
+          "requests": 5
+        },
+        "seconds": null
+      },
+      {
+        "id": "h9",
+        "kind": "user",
+        "text": "what is in this picture?",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [
+          "3f6f1757f00fe9a0c812b7e440151342761ead65a6652aa39e9d98983770a01c"
+        ],
+        "run_id": "4b683943-2a85-445a-bec9-3d1ce00a38eb"
+      },
+      {
+        "id": "h10",
+        "kind": "assistant",
+        "text": "{\"write_file\":\"The user denied this file write, so it did not run.\",\"edit_file\":\"The user denied this file write, so it did not run.\",\"run_code\":\"Type error in code:\\nerror[unresolved-reference]: Name `a` used when not defined\\n --> main.py:1:1\\n  |\\n1 | a\\n  | ^\\n\\n\\n\\n`run_code` has failed several times in a row. Do not repeat the same call: check the current state and try a different approach.\"}",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "h11",
+        "kind": "turn",
+        "outcome": "completed",
+        "error": null,
+        "usage": {
+          "input_tokens": 309,
+          "output_tokens": 172,
+          "requests": 1
+        },
+        "seconds": null
+      },
+      {
+        "id": "h12",
+        "kind": "user",
+        "text": "one more, to be stopped",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": "c4ee8d48-c92f-4db9-a1d2-36dc3fc90afd"
+      },
+      {
+        "id": "h13",
+        "kind": "assistant",
+        "text": "{\"write_file\":\"The user denied this file write, so it did not run.\",\"edit_file\":\"The user denied this file write, so it did not run.\",\"run_code\":\"Type error in code:\\nerror[unresolved-reference]: Name `a` used when not defined\\n --> main.py:1:1\\n  |\\n1 | a\\n  | ^\\n\\n\\n\\n`run_code` has failed several times in a row. Do not repeat the same call: check the current state and try a different approach.\"}",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "h14",
+        "kind": "turn",
+        "outcome": "completed",
+        "error": null,
+        "usage": {
+          "input_tokens": 314,
+          "output_tokens": 242,
+          "requests": 1
+        },
+        "seconds": null
+      }
+    ],
+    "running": false,
+    "status": {
+      "model": "test",
+      "activity": "ready",
+      "context_tokens": 556,
+      "context_window": null,
+      "cost": null,
+      "cost_is_lower_bound": false,
+      "streamed_tokens": 101,
+      "output_tokens": 242,
+      "run": null,
+      "code_mode": true,
+      "speculation": false,
+      "permissions": "read-only"
+    },
+    "questions": [],
+    "dialogs": [],
+    "theme": {
+      "name": "default",
+      "names": [
+        "default",
+        "catppuccin_mocha",
+        "catppuccin_latte",
+        "tokyo_night",
+        "green_screen",
+        "deep_black",
+        "solarized_light",
+        "github_light",
+        "rose_pine_dawn",
+        "ocean",
+        "forest",
+        "sunset",
+        "vaporwave",
+        "purple_puppy",
+        "bubblegum_pink"
+      ],
+      "palette": null
+    },
+    "tasks": [],
+    "task_items": {},
+    "queue": [],
+    "follows_workspace": true,
+    "version": "1.0.6",
+    "update": null,
+    "replaces": null
+  },
+  "toolTurn": [
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "queue",
+      "queue": [
+        {
+          "id": "0581206ec20f4d8fbc00b775bac465f3",
+          "text": "line one\nline two\r\n\ttabbed — émoji 🐶",
+          "kind": "prompt"
+        }
+      ]
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "queue",
+      "queue": []
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "title",
+      "title": "line one line two tabbed — émoji 🐶"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "ready",
+        "context_tokens": 0,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 0,
+        "output_tokens": null,
+        "run": null,
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "turn_started",
+      "item": {
+        "id": "prompt10312826507400",
+        "kind": "user",
+        "text": "line one\nline two\r\n\ttabbed — émoji 🐶",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": "88712c89-12e5-4a3e-bb56-156e8ea5c903"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "waiting",
+        "context_tokens": 0,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 0,
+        "output_tokens": null,
+        "run": null,
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "waiting",
+        "context_tokens": 7211,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 0,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "requests": 0
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "item",
+      "item": {
+        "id": "pyd_ai_tool_call_id__run_code",
+        "kind": "tool",
+        "text": "",
+        "name": "run_code",
+        "args": "{\"code\":\"a\"}",
+        "state": "running",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "tool: run_code",
+        "context_tokens": 7211,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 13,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 58,
+          "output_tokens": 17,
+          "requests": 1
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "item",
+      "item": {
+        "id": "pyd_ai_tool_call_id__write_file",
+        "kind": "tool",
+        "text": "",
+        "name": "write_file",
+        "args": "{\"path\":\"a\",\"content\":\"a\"}",
+        "state": "running",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "item",
+      "item": {
+        "id": "pyd_ai_tool_call_id__edit_file",
+        "kind": "tool",
+        "text": "",
+        "name": "edit_file",
+        "args": "{\"path\":\"a\"}",
+        "state": "running",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_args",
+      "id": "pyd_ai_tool_call_id__run_code",
+      "args": "{\"code\":\"a\"}"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_done",
+      "id": "pyd_ai_tool_call_id__run_code",
+      "text": "Type error in code:\nerror[unresolved-reference]: Name `a` used when not defined\n --> main.py:1:1\n  |\n1 | a\n  | ^\n\n",
+      "state": "error"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "running: run_code",
+        "context_tokens": 75,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 13,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 58,
+          "output_tokens": 17,
+          "requests": 1
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "question",
+      "questions": {
+        "id": "pyd_ai_tool_call_id__write_file",
+        "questions": [
+          {
+            "header": "Approve?",
+            "question": "Read-only mode asks before every file write. Write a?",
+            "options": [
+              {
+                "label": "Approve",
+                "description": "Run it this once."
+              },
+              {
+                "label": "Approve for this session",
+                "description": "Run it on this file without asking again."
+              },
+              {
+                "label": "Deny",
+                "description": "Do not run it. Type a reason instead to send it to the model."
+              }
+            ],
+            "multi_select": false
+          }
+        ],
+        "asker": null,
+        "approval": {
+          "tool": "write_file",
+          "action": "write",
+          "subject": "a",
+          "reason": "Read-only mode asks before every file write.",
+          "diff": {
+            "path": "a",
+            "diff": "--- a/a\n+++ b/a\n@@ -0,0 +1 @@\n+a",
+            "truncated": false
+          }
+        },
+        "needs_user_approval": true
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "question_closed",
+      "id": "pyd_ai_tool_call_id__write_file"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "question",
+      "questions": {
+        "id": "pyd_ai_tool_call_id__edit_file",
+        "questions": [
+          {
+            "header": "Approve?",
+            "question": "Read-only mode asks before every file write. Write a?",
+            "options": [
+              {
+                "label": "Approve",
+                "description": "Run it this once."
+              },
+              {
+                "label": "Approve for this session",
+                "description": "Run it on this file without asking again."
+              },
+              {
+                "label": "Deny",
+                "description": "Do not run it. Type a reason instead to send it to the model."
+              }
+            ],
+            "multi_select": false
+          }
+        ],
+        "asker": null,
+        "approval": {
+          "tool": "edit_file",
+          "action": "write",
+          "subject": "a",
+          "reason": "Read-only mode asks before every file write.",
+          "diff": null
+        },
+        "needs_user_approval": true
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "question_closed",
+      "id": "pyd_ai_tool_call_id__edit_file"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "working",
+        "context_tokens": 75,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 13,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 58,
+          "output_tokens": 17,
+          "requests": 1
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_done",
+      "id": "pyd_ai_tool_call_id__write_file",
+      "text": "The user denied this file write, so it did not run.",
+      "state": "done"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_done",
+      "id": "pyd_ai_tool_call_id__edit_file",
+      "text": "The user denied this file write, so it did not run.",
+      "state": "done"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "working",
+        "context_tokens": 75,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 13,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 58,
+          "output_tokens": 17,
+          "requests": 1
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "item",
+      "item": {
+        "id": "pyd_ai_f5d13bae88434642b01fa07a5ee66774",
+        "kind": "tool",
+        "text": "",
+        "name": "run_code",
+        "args": "{\"code\":\"a\"}",
+        "state": "running",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "tool: run_code",
+        "context_tokens": 75,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 16,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 164,
+          "output_tokens": 39,
+          "requests": 2
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_args",
+      "id": "pyd_ai_f5d13bae88434642b01fa07a5ee66774",
+      "args": "{\"code\":\"a\"}"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_done",
+      "id": "pyd_ai_f5d13bae88434642b01fa07a5ee66774",
+      "text": "Type error in code:\nerror[unresolved-reference]: Name `a` used when not defined\n --> main.py:1:1\n  |\n1 | a\n  | ^\n\n",
+      "state": "error"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "running: run_code",
+        "context_tokens": 128,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 16,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 164,
+          "output_tokens": 39,
+          "requests": 2
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "working",
+        "context_tokens": 128,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 16,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 164,
+          "output_tokens": 39,
+          "requests": 2
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "item",
+      "item": {
+        "id": "pyd_ai_c6a16789681d4c6bb12a7e03c61e3a60",
+        "kind": "tool",
+        "text": "",
+        "name": "run_code",
+        "args": "{\"code\":\"a\"}",
+        "state": "running",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "tool: run_code",
+        "context_tokens": 128,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 19,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 294,
+          "output_tokens": 66,
+          "requests": 3
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_args",
+      "id": "pyd_ai_c6a16789681d4c6bb12a7e03c61e3a60",
+      "args": "{\"code\":\"a\"}"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_done",
+      "id": "pyd_ai_c6a16789681d4c6bb12a7e03c61e3a60",
+      "text": "Type error in code:\nerror[unresolved-reference]: Name `a` used when not defined\n --> main.py:1:1\n  |\n1 | a\n  | ^\n\n",
+      "state": "error"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "running: run_code",
+        "context_tokens": 157,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 19,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 294,
+          "output_tokens": 66,
+          "requests": 3
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "working",
+        "context_tokens": 157,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 19,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 294,
+          "output_tokens": 66,
+          "requests": 3
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "item",
+      "item": {
+        "id": "pyd_ai_0cbb2c63bcde4856b375960044b98a22",
+        "kind": "tool",
+        "text": "",
+        "name": "run_code",
+        "args": "{\"code\":\"a\"}",
+        "state": "running",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "tool: run_code",
+        "context_tokens": 157,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 22,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 482,
+          "output_tokens": 98,
+          "requests": 4
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_args",
+      "id": "pyd_ai_0cbb2c63bcde4856b375960044b98a22",
+      "args": "{\"code\":\"a\"}"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "tool_done",
+      "id": "pyd_ai_0cbb2c63bcde4856b375960044b98a22",
+      "text": "{\"error\":\"Type error in code:\\nerror[unresolved-reference]: Name `a` used when not defined\\n --> main.py:1:1\\n  |\\n1 | a\\n  | ^\\n\\n\\n\\n`run_code` has failed several times in a row. Do not repeat the same call: check the current state and try a different approach.\"}",
+      "state": "done"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "running: run_code",
+        "context_tokens": 220,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 22,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 482,
+          "output_tokens": 98,
+          "requests": 4
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "working",
+        "context_tokens": 220,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 22,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 482,
+          "output_tokens": 98,
+          "requests": 4
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "item",
+      "item": {
+        "id": "live1",
+        "kind": "assistant",
+        "text": "",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "{\"write_file\":\"The "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "user "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "denied "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "this "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "file "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "write, "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "so "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "it "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "did "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "not "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "run.\",\"edit_file\":\"The "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "user "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "denied "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "this "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "file "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "write, "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "so "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "it "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "did "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "not "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "run.\",\"run_code\":\"Type "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "error "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "in "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "code:\\nerror[unresolved-reference]: "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "Name "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "`a` "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "used "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "when "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "not "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "defined\\n "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "--> "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "main.py:1:1\\n "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": " "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "|\\n1 "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "| "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "a\\n "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": " "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "| "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "^\\n\\n\\n\\n`run_code` "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "has "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "failed "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "several "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "times "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "in "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "a "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "row. "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "Do "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "not "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "repeat "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "the "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "same "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "call: "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "check "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "the "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "current "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "state "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "and "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "try "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "a "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "different "
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "approach.\"}"
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "status",
+      "status": {
+        "model": "test",
+        "activity": "responding",
+        "context_tokens": 220,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 122,
+        "output_tokens": null,
+        "run": {
+          "input_tokens": 716,
+          "output_tokens": 200,
+          "requests": 5
+        },
+        "code_mode": true,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "fb3c174e-db6b-483a-8e1d-05885104f49f",
+      "type": "turn_ended",
+      "outcome": "completed",
+      "error": null,
+      "usage": {
+        "input_tokens": 716,
+        "output_tokens": 200,
+        "requests": 5
+      }
+    }
+  ],
+  "approval": {
+    "id": "pyd_ai_tool_call_id__write_file",
+    "questions": [
+      {
+        "header": "Approve?",
+        "question": "Read-only mode asks before every file write. Write a?",
+        "options": [
+          {
+            "label": "Approve",
+            "description": "Run it this once."
+          },
+          {
+            "label": "Approve for this session",
+            "description": "Run it on this file without asking again."
+          },
+          {
+            "label": "Deny",
+            "description": "Do not run it. Type a reason instead to send it to the model."
+          }
+        ],
+        "multi_select": false
+      }
+    ],
+    "asker": null,
+    "approval": {
+      "tool": "write_file",
+      "action": "write",
+      "subject": "a",
+      "reason": "Read-only mode asks before every file write.",
+      "diff": {
+        "path": "a",
+        "diff": "--- a/a\n+++ b/a\n@@ -0,0 +1 @@\n+a",
+        "truncated": false
+      }
+    },
+    "needs_user_approval": true
+  },
+  "thinkingTurn": [
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "status",
+      "status": {
+        "model": "m0-thinking",
+        "activity": "ready",
+        "context_tokens": 0,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 0,
+        "output_tokens": null,
+        "run": null,
+        "code_mode": false,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "turn_started",
+      "item": {
+        "id": "prompt10463975998600",
+        "kind": "user",
+        "text": "think please",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": "a937a0d4-4b04-49fd-b9c6-0c4bd3b4cde5"
+      }
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "status",
+      "status": {
+        "model": "m0-thinking",
+        "activity": "waiting",
+        "context_tokens": 0,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 0,
+        "output_tokens": null,
+        "run": null,
+        "code_mode": false,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "item",
+      "item": {
+        "id": "live1",
+        "kind": "thinking",
+        "text": "First I sniff around.\n",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "text_delta",
+      "id": "live1",
+      "text": "Then I wag."
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "item",
+      "item": {
+        "id": "live2",
+        "kind": "assistant",
+        "text": "Woof! ",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      }
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "text_delta",
+      "id": "live2",
+      "text": "Here "
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "text_delta",
+      "id": "live2",
+      "text": "is "
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "text_delta",
+      "id": "live2",
+      "text": "the "
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "text_delta",
+      "id": "live2",
+      "text": "**answer**.\n\n```py\nprint('hi')\n``` "
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "turn_ended",
+      "outcome": "completed",
+      "error": null,
+      "usage": {
+        "input_tokens": 50,
+        "output_tokens": 17,
+        "requests": 1
+      }
+    },
+    {
+      "session": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "type": "status",
+      "status": {
+        "model": "m0-thinking",
+        "activity": "ready",
+        "context_tokens": 0,
+        "context_window": null,
+        "cost": null,
+        "cost_is_lower_bound": false,
+        "streamed_tokens": 22,
+        "output_tokens": null,
+        "run": null,
+        "code_mode": false,
+        "speculation": false,
+        "permissions": "read-only"
+      }
+    }
+  ],
+  "thinkingState": {
+    "type": "snapshot",
+    "session": {
+      "id": "6ebc0565-238c-44cc-9c78-62a1c078a38d",
+      "title": "think please",
+      "workspace": "C:\\fixture\\thinking-project"
+    },
+    "items": [
+      {
+        "id": "h0",
+        "kind": "user",
+        "text": "think please",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": "a937a0d4-4b04-49fd-b9c6-0c4bd3b4cde5"
+      },
+      {
+        "id": "h1",
+        "kind": "thinking",
+        "text": "First I sniff around.\nThen I wag.",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "h2",
+        "kind": "assistant",
+        "text": "Woof! Here is the **answer**.\n\n```py\nprint('hi')\n``` ",
+        "name": "",
+        "args": "",
+        "state": "done",
+        "output": "",
+        "exit_code": null,
+        "diffs": [],
+        "calls": [],
+        "by_user": false,
+        "images": [],
+        "run_id": null
+      },
+      {
+        "id": "h3",
+        "kind": "turn",
+        "outcome": "completed",
+        "error": null,
+        "usage": {
+          "input_tokens": 50,
+          "output_tokens": 17,
+          "requests": 1
+        },
+        "seconds": null
+      }
+    ],
+    "running": false,
+    "status": {
+      "model": "m0-thinking",
+      "activity": "ready",
+      "context_tokens": 0,
+      "context_window": null,
+      "cost": null,
+      "cost_is_lower_bound": false,
+      "streamed_tokens": 22,
+      "output_tokens": null,
+      "run": null,
+      "code_mode": false,
+      "speculation": false,
+      "permissions": "read-only"
+    },
+    "questions": [],
+    "dialogs": [],
+    "theme": {
+      "name": "default",
+      "names": [
+        "default",
+        "catppuccin_mocha",
+        "catppuccin_latte",
+        "tokyo_night",
+        "green_screen",
+        "deep_black",
+        "solarized_light",
+        "github_light",
+        "rose_pine_dawn",
+        "ocean",
+        "forest",
+        "sunset",
+        "vaporwave",
+        "purple_puppy",
+        "bubblegum_pink"
+      ],
+      "palette": null
+    },
+    "tasks": [],
+    "task_items": {},
+    "queue": [],
+    "follows_workspace": true,
+    "version": "1.0.6",
+    "update": null,
+    "replaces": null
+  },
+  "sessions": [
+    {
+      "key": "C:\\fixture\\project",
+      "folder": "C:\\fixture\\project",
+      "name": "project",
+      "current": true,
+      "worktrees": [
+        {
+          "root": "C:\\fixture\\project",
+          "label": "project",
+          "current": true,
+          "missing": false,
+          "sessions": [
+            {
+              "id": "c6c5d3ab-4c9e-4c77-b09b-f078d43ee8d0",
+              "title": "M0 probe chat",
+              "workspace": "C:\\fixture\\project",
+              "updated_at": "2026-12-12T21:03:47.165585Z",
+              "created_at": "2026-12-12T21:03:34.531554Z",
+              "state": "completed",
+              "owner_pid": null,
+              "messages": 14,
+              "model": "test",
+              "current": true,
+              "archived": false,
+              "openable": true,
+              "source": null
+            },
+            {
+              "id": "aa999a36-2919-43f9-b915-47dbacb86682",
+              "title": "M0 probe chat",
+              "workspace": "C:\\fixture\\project",
+              "updated_at": "2026-12-12T20:57:19.618818Z",
+              "created_at": "2026-12-12T20:57:19.618818Z",
+              "state": "running",
+              "owner_pid": null,
+              "messages": 1,
+              "model": "test",
+              "current": false,
+              "archived": false,
+              "openable": true,
+              "source": null
+            },
+            {
+              "id": "40bffc07-88aa-4c5d-8a60-7dddc439a10c",
+              "title": "a",
+              "workspace": "C:\\fixture\\project",
+              "updated_at": "2026-12-12T20:55:05.949922Z",
+              "created_at": "2026-12-12T20:55:05.949922Z",
+              "state": "running",
+              "owner_pid": null,
+              "messages": 1,
+              "model": "test",
+              "current": false,
+              "archived": false,
+              "openable": true,
+              "source": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "text": "commit",
+      "start": 0,
+      "display": "/commit",
+      "meta": "Commit every change in this workspace: /commit [MESSAGE]; the model drafts one without"
+    },
+    {
+      "text": "push",
+      "start": 0,
+      "display": "/push",
+      "meta": "Push this branch to origin: /push [confirm]; confirm pushes the default branch"
+    },
+    {
+      "text": "pr",
+      "start": 0,
+      "display": "/pr",
+      "meta": "Draft a GitHub pull request for this branch; /pr confirm (or /pr TITLE) pushes and opens it with gh"
+    },
+    {
+      "text": "effort",
+      "start": 0,
+      "display": "/effort",
+      "meta": "View or set reasoning effort: /effort [VALUE|reset]"
+    },
+    {
+      "text": "resume",
+      "start": 0,
+      "display": "/resume",
+      "meta": "Browse or restore a saved session; claude or codex imports theirs"
+    },
+    {
+      "text": "keys",
+      "start": 0,
+      "display": "/keys",
+      "meta": "Manage saved API keys"
+    },
+    {
+      "text": "login",
+      "start": 0,
+      "display": "/login",
+      "meta": "Sign in: openai-codex, github-copilot, or one a plugin adds; NAME@PROFILE adds another account"
+    },
+    {
+      "text": "accounts",
+      "start": 0,
+      "display": "/accounts",
+      "meta": "Add, rename, reorder, and sign out of accounts; MODEL@* tries them all in order"
+    },
+    {
+      "text": "set",
+      "start": 0,
+      "display": "/set",
+      "meta": "Change settings; no arguments opens the menu"
+    },
+    {
+      "text": "settings",
+      "start": 0,
+      "display": "/settings",
+      "meta": "Alias of /set"
+    }
+  ]
+}

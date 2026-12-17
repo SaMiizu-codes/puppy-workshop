@@ -1,0 +1,177 @@
+/* ================= the puppy's Thoughts: the thought cloud above his replies =================
+   Deliberately NOT a chat bubble: lavender, dashed, italic title, little
+   trailing puffs, so it can never be mistaken for something the puppy said. */
+
+.puppy-turn { align-self: flex-start; display: flex; flex-direction: column; gap: 10px; max-width: 82%; }
+.puppy-turn .bubble-row { align-self: flex-start; max-width: 100%; }
+
+.thoughts {
+  position: relative;
+  align-self: flex-start;
+  margin-left: 46px; /* sits above the reply, not above the puppy's face */
+  min-width: 260px;
+  max-width: 100%;
+  border: 2.5px dashed var(--lavender-deep);
+  border-radius: 26px 30px 26px 22px;
+  background:
+    radial-gradient(circle, rgba(var(--glow), 0.6) 1.5px, transparent 2.5px) 0 0 / 16px 16px,
+    var(--thought-paper);
+  color: var(--ink);
+}
+.thoughts--open { width: 100%; }
+
+/* the two little puffs trailing down towards the puppy, like a comic thought bubble */
+.thoughts__puff {
+  position: absolute;
+  border: 2.5px dashed var(--lavender-deep);
+  border-radius: 50%;
+  background: var(--thought-paper);
+}
+.thoughts__puff--big { left: -14px; bottom: -12px; width: 16px; height: 16px; }
+.thoughts__puff--small { left: -28px; bottom: -22px; width: 9px; height: 9px; }
+
+.thoughts__toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 24px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.thoughts__toggle:hover { background: color-mix(in srgb, var(--lavender) 35%, transparent); }
+.thoughts__toggle:focus-visible { outline: 3px solid var(--lavender-deep); outline-offset: 2px; }
+.thoughts__title { font-weight: 800; font-style: italic; color: var(--thought-ink); white-space: nowrap; }
+.thoughts__summary, .thoughts__working { flex: 1; font-size: 0.85rem; color: var(--ink-soft); }
+.thoughts__working { display: inline-flex; align-items: center; gap: 8px; }
+.thoughts__chevron {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 4px 3px auto;
+  border-right: 2.5px solid var(--thought-ink);
+  border-bottom: 2.5px solid var(--thought-ink);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+.thoughts--open .thoughts__chevron { transform: translateY(3px) rotate(-135deg); }
+
+/* three little thought-puffs that drift up while the puppy is working */
+.thinking-dots { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+.thinking-dots i { border-radius: 50%; background: var(--lavender-deep); animation: drift 1.4s infinite ease-in-out; }
+.thinking-dots i:nth-child(1) { width: 5px; height: 5px; }
+.thinking-dots i:nth-child(2) { width: 7px; height: 7px; animation-delay: 0.2s; }
+.thinking-dots i:nth-child(3) { width: 9px; height: 9px; animation-delay: 0.4s; }
+@keyframes drift { 0%, 100% { opacity: 0.35; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+
+.thoughts__body { padding: 0 14px 12px; }
+.thoughts__nothing { margin: 4px 0 8px; font-size: 0.88rem; color: var(--ink-soft); }
+.thoughts__list {
+  max-height: 340px;
+  overflow-y: auto;
+  margin: 2px 0 8px;
+  padding: 0 4px 0 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.thought {
+  padding: 7px 11px;
+  border-left: 4px solid var(--lavender-deep);
+  border-radius: 6px 14px 14px 6px;
+  background: rgba(var(--glow), 0.75);
+  font-size: 0.88rem;
+}
+.thought--tool { border-left-color: var(--blue-deep); }
+.thought--permission { border-left-color: var(--honey); }
+.thought--error { border-left-color: var(--berry-dark); background: var(--thought-error); }
+.thought--stopped { border-left-color: var(--honey-dark); }
+.thought__meta { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+.thought__label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; color: var(--thought-ink); }
+.thought--error .thought__label { color: var(--berry-dark); }
+.thought__time { font-size: 0.75rem; color: var(--ink-soft); }
+.thought__hint { font-size: 0.75rem; font-style: italic; color: var(--ink-soft); }
+.thought__text, .thought__steps { margin: 0; white-space: pre-wrap; font-style: italic; color: var(--thought-text); }
+.thought__steps { margin-top: 6px; font-style: normal; }
+.thought__line, .thought__answer { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.thought__answer { margin-top: 4px; font-weight: 700; color: var(--ink-soft); }
+.thought__missing { margin: 0; font-style: italic; color: var(--ink-soft); }
+.thought__code {
+  display: block;
+  margin-top: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--powder-light);
+  font-family: Consolas, 'Cascadia Mono', monospace;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.thought__problem { margin: 4px 0 0; color: var(--berry-dark); }
+.thought__problem--block { font-family: Consolas, 'Cascadia Mono', monospace; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.thought__status {
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  background: var(--sky);
+  color: var(--ink-soft);
+}
+.thought__status--completed { background: var(--note-done); color: var(--mint-dark); }
+.thought__status--failed { background: var(--note-error); color: var(--berry-dark); }
+
+.thoughts__footer { display: flex; justify-content: flex-end; }
+.thoughts__copy {
+  padding: 4px 12px;
+  border: 2px solid var(--lavender-deep);
+  border-radius: 999px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--thought-ink);
+  cursor: pointer;
+}
+.thoughts__copy:hover { background: var(--lavender); }
+.thoughts__copy:focus-visible { outline: 3px solid var(--lavender-deep); outline-offset: 2px; }
+
+/* ---------- the diagnostic log preview ---------- */
+.log-dialog { display: flex; flex-direction: column; gap: 12px; }
+.log-dialog .workshop-dialog__header { margin-bottom: 0; }
+.log-dialog__privacy {
+  margin: 0;
+  padding: 10px 14px;
+  border: 2.5px solid var(--honey-dark);
+  border-radius: 14px;
+  background: var(--note-warn);
+  font-size: 0.9rem;
+}
+.log-dialog__toggle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; cursor: pointer; }
+.log-dialog__toggle input { width: 18px; height: 18px; accent-color: var(--peri-dark); }
+.log-dialog__toggle-hint { flex-basis: 100%; margin-left: 26px; font-size: 0.82rem; font-weight: 400; color: var(--ink-soft); }
+.log-dialog__preview {
+  min-height: 260px;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  background: var(--powder-light);
+  font-family: Consolas, 'Cascadia Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--ink);
+  white-space: pre;
+}
+.log-dialog__actions { align-items: center; }
+.log-dialog__copied { flex: 1; font-weight: 700; color: var(--mint-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-dots i { animation: none; opacity: 0.8; }
+  .thoughts__chevron { transition: none; }
+}

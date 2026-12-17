@@ -1,0 +1,63 @@
+{
+  "name": "puppy-workshop",
+  "productName": "Puppy Workshop",
+  "version": "0.3.1",
+  "description": "A cozy desktop companion for Code Puppy, the native engine behind it.",
+  "license": "MIT",
+  "homepage": "https://github.com/SaMiizu-codes/puppy-workshop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaMiizu-codes/puppy-workshop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SaMiizu-codes/puppy-workshop/issues"
+  },
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "start": "electron-vite preview",
+    "test": "node --test \"test/unit/**/*.test.js\"",
+    "preview": "node scripts/preview.js",
+    "preview:new": "node scripts/preview.js --new",
+    "preview:live": "node scripts/preview.js --live",
+    "check:engine": "node test/integration/engine-live.check.js",
+    "e2e": "electron-vite build && node test/e2e/native.e2e.js && node test/e2e/workshop.e2e.js && node test/e2e/chats.e2e.js && node test/e2e/layout.e2e.js && node test/e2e/updates.e2e.js && node test/e2e/providers.e2e.js && node test/e2e/first-launch.e2e.js",
+    "check:legacy": "node test/integration/legacy-live.check.js",
+    "check:update": "node test/integration/update-live.check.js",
+    "e2e:dark": "electron-vite build && node test/e2e/run-dark.js",
+    "icon": "electron scripts/render-icon.js --final",
+    "package:dir": "electron-vite build && electron-builder --win --dir",
+    "package:installer": "electron-vite build && electron-builder --win",
+    "package:check": "node scripts/check-package.js",
+    "audit": "node scripts/public/audit.js",
+    "licenses": "node scripts/public/licenses.js"
+  },
+  "devDependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@lezer/highlight": "^1.2.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "playwright-core": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "vite": "^8.3.8"
+  }
+}

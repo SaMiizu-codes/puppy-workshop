@@ -1,0 +1,79 @@
+/* ---------- pictures: waiting to be sent, and in the user's bubbles ---------- */
+.picture-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.picture-strip--waiting {
+  padding: 8px 10px;
+  border: 2.5px dashed var(--peri);
+  border-radius: 16px;
+  background: var(--paper);
+}
+.bubble--user .picture-strip { margin-bottom: 6px; }
+.picture-strip__item { position: relative; }
+.picture-strip__open {
+  display: block;
+  padding: 0;
+  border: 2.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.picture-strip__open:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+.picture-strip__image { display: block; width: 84px; height: 84px; object-fit: cover; }
+.bubble--user .picture-strip__image { width: 132px; height: 132px; }
+.picture-strip__missing {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  padding: 6px;
+  border: 2.5px dashed currentColor;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+.picture-strip__remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--berry-dark);
+  color: var(--on-accent);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.picture-viewer { cursor: zoom-out; }
+.picture-viewer__image {
+  max-width: 90vw;
+  max-height: 88vh;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+.composer__attach { align-self: stretch; display: grid; place-items: center; }
+.chat-column--dropping { outline: 4px dashed var(--peri-dark); outline-offset: -6px; border-radius: var(--radius); }
+
+/* ---------- this chat's settings (its model) ---------- */
+.chat-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.chat-settings__model { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink-soft); }
+.chat-settings__select {
+  padding: 6px 10px;
+  border: 2.5px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+}
+.chat-settings__select:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+.chat-settings__note { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }
+.chat-settings__note--problem { color: var(--berry-dark); font-weight: 700; }

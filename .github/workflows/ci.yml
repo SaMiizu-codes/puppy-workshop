@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Unit tests, audits, build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Secret and personal-information audit
+        run: node scripts/public/audit.js
+      - name: Dependency licence review
+        run: node scripts/public/licenses.js
+      - run: npm run build
+
+  real-window:
+    name: Real window and package checks (Code Puppy 1.0.6)
+    runs-on: windows-latest
+    needs: checks
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v5
+      - name: Install the verified Code Puppy
+        run: uv tool install code-puppy==1.0.6
+      - run: npm ci
+      - name: Engine contract check (disposable profile, offline model)
+        run: npm run check:engine
+      - name: Real-window suites, light
+        run: npm run e2e
+      - name: Real-window suites, dark
+        run: npm run e2e:dark
+      - name: Package check (unpacked build)
+        run: |
+          npm run package:dir
+          npm run package:check
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results
+          path: test-results

@@ -1,0 +1,76 @@
+/* The cozy dark theme: deep slate blues, muted periwinkle, warm off-white
+   words and honey accents. <html data-theme="dark"> turns it on (the preload
+   sets it before the page paints; the sun/moon switch flips it).
+
+   Every colour in the Workshop is a variable (styles.css), so this only
+   re-tints them, and switching is instant: nothing re-renders. Each variable
+   keeps its job: pastels (surfaces with words on them) become deep and muted;
+   the "-dark" accents (words and buttons) become light, so they still stand
+   out on slate; outlines stay dark, like ink lines at night. Illustrations
+   (the puppy, the folder pictures) keep their own colours. */
+:root[data-theme='dark'] {
+  color-scheme: dark; /* scrollbars and Windows' own controls */
+  /* slate blues */
+  --powder-light: #232b45;
+  --powder: #1c2339;
+  --powder-deep: #151b2d;
+  --peri-soft: #363f6c;
+  --peri: #8796e6;
+  --peri-dark: #a7b3f6;
+  /* surfaces, honey, words */
+  --cream: #2a3251;
+  --paper: #262e4b;
+  --bright: #1f2641;
+  --honey-light: #8a6730;
+  --honey-dark: #f0c27e;
+  --ink: #f4ebdc;
+  --ink-soft: #b7b3d6;
+  --line: #0c1020;
+  --on-accent: #161b2e;
+  --drop: 4, 6, 16;
+  --glow: 44, 53, 86;
+  /* pastels, deepened (the "-deep" middles work on both) */
+  --peach: #6b4535;
+  --mint: #2b574e;
+  --mint-dark: #84d8bb;
+  --lavender: #463f74;
+  --blue: #2f4a72;
+  --butter: #6f5726;
+  --rose: #683a4d;
+  --berry: #8b4453;
+  --berry-dark: #f2949f;
+  /* notes */
+  --note-warn: #46391f;
+  --note-warn-line: #c99a45;
+  --note-honey: #41361d;
+  --note-error: #57293a;
+  --note-error-soft: #4a2733;
+  --note-busy: #46391f;
+  --note-busy-ink: #f0c27e;
+  --note-done: #224a3e;
+  --thought-paper: #29274a;
+  --thought-ink: #bcaef6;
+  --thought-text: #dcd5f8;
+  --thought-error: #46263a;
+  /* the editor's code colours */
+  --code-keyword: #c3a6ff;
+  --code-string: #8fdcbc;
+  --code-number: #f5a97f;
+  --code-function: #9db4ff;
+  --code-definition: #b9c8ff;
+  --code-type: #f0c27e;
+  --code-tag: #f59ab5;
+  --code-attribute: #d7a8f0;
+}
+
+/* Small icons: ink outlines vanish on slate, so the private lock glows honey
+   and file pages get softer outlines. */
+:root[data-theme='dark'] .file-icon__body { fill: var(--honey); }
+:root[data-theme='dark'] .file-icon__shackle { stroke: var(--honey-dark); }
+:root[data-theme='dark'] .file-icon--file path { stroke: var(--ink-soft); }
+
+/* The two painted surfaces that aren't variables. */
+:root[data-theme='dark'] .project-settings__status--working {
+  background: repeating-linear-gradient(135deg, #22453d 0 14px, #1f3f38 14px 28px);
+}
+:root[data-theme='dark'] .floor { background: linear-gradient(#3b3027, #2f261f); }

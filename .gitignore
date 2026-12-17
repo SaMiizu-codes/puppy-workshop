@@ -1,0 +1,53 @@
+# ---- dependencies and build output (always regenerated) ----
+node_modules/
+out/
+dist/
+release/
+release-rehearsal/
+
+# ---- test artifacts (screenshots, logs, throwaway sandboxes) ----
+test-results/
+playground/
+sandbox/
+*.log
+*.jsonl
+
+# ---- Workshop / Code Puppy data: never belongs in the source folder ----
+# (The app keeps these in %APPDATA%; listed here in case one ever lands here.)
+projects.json
+conversations.json
+# Top level only: src/main/activity/ is source code.
+/activity/
+backups/
+code-puppy-settings/
+code-puppy-storage/
+scripted-puppy/
+autosaves/
+sess_*.json
+puppy.cfg
+*.pkl
+
+# ---- credentials and secrets ----
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+*.keystore
+*_oauth.json
+*token*.json
+credentials*.json
+secrets*.json
+
+# ---- local tools and OS clutter ----
+# Python's cache, made when the checks run the Coding guard directly.
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

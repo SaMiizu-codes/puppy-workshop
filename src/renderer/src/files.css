@@ -1,0 +1,315 @@
+/* ---------- Chat | Files switch in the top bar ---------- */
+.view-switch {
+  display: flex;
+  margin-left: auto;
+  padding: 3px;
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 4px 0 rgba(var(--drop), 0.12);
+}
+.view-switch ~ .topbar__brand { margin-left: 0; }
+.view-switch__option {
+  min-width: 74px;
+  padding: 5px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-weight: 800;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.view-switch__option:hover { background: var(--peri-soft); }
+.view-switch__option[aria-pressed='true'] { background: var(--tint); color: var(--ink); box-shadow: inset 0 0 0 2.5px var(--line); }
+.view-switch__option:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+
+/* the chat stays mounted (just hidden) while Files shows */
+.chat-view { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.chat-view[hidden] { display: none; }
+
+.button--small { padding: 5px 12px; border-width: 2.5px; border-radius: 12px; font-size: 0.85rem; box-shadow: 0 3px 0 rgba(var(--drop), 0.18); }
+
+/* ---------- the Files room ---------- */
+.files { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.files__strip { padding: 8px 12px; }
+.files__strip-text { flex: 1; line-height: 1.4; }
+.files__panes { flex: 1; min-height: 0; display: flex; gap: 14px; }
+.files__editor {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 16px 16px;
+  border: 3px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: inset 0 10px 0 var(--tint), var(--shadow);
+  overflow: hidden;
+}
+
+/* ---------- the folder tree: an index-card drawer ---------- */
+/* the frame (stripe + heading) stays put; only the list inside scrolls */
+.tree {
+  flex: none;
+  width: 310px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 12px 0 8px;
+  border: 3px solid var(--line);
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: inset 0 10px 0 var(--tint), var(--shadow);
+}
+.tree__heading {
+  flex: none;
+  margin: 0;
+  padding: 8px 18px 8px;
+  border-bottom: 2px dashed var(--peri-soft);
+  font-size: 1.05rem;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tree__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 8px 6px;
+  background: repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--peri) 18%, transparent) 31px 32px);
+  background-attachment: local;
+}
+.tree__list { list-style: none; margin: 0; padding: 0; }
+.tree__item { margin: 0; }
+.tree__row {
+  width: 100%;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px calc(6px + var(--depth, 0) * 18px);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.tree__row:hover { background: var(--peri-soft); }
+.tree__row:focus-visible { outline: 3px solid var(--line); outline-offset: -1px; }
+.tree__row--current { border-color: var(--line); background: var(--tint); font-weight: 700; }
+.tree__row--current:hover { background: var(--tint); }
+.tree__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree__row--kept { color: var(--ink-soft); }
+.tree__row--kept .file-icon { opacity: 0.55; }
+.tree__kept {
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0 7px;
+  border: 1.5px dashed var(--lavender-deep);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+/* ---------- the right-click menu on a tree entry ---------- */
+.entry-menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 210px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.entry-menu__item {
+  width: 100%;
+  display: block;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.entry-menu__item:hover:not(:disabled),
+.entry-menu__item:focus-visible { background: var(--peri-soft); outline: none; }
+.entry-menu__item:disabled { color: var(--ink-soft); cursor: default; }
+
+.tree__chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+}
+.tree__chevron::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 2.5px solid var(--line);
+  border-bottom: 2.5px solid var(--line);
+  transform: rotate(-45deg);
+  transition: transform 0.12s ease;
+}
+.tree__chevron--open::before { transform: rotate(45deg); }
+.tree__chevron--none::before { content: none; }
+.tree__note {
+  margin: 2px 0;
+  padding: 4px 8px 4px calc(26px + var(--depth, 0) * 18px);
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+/* trouble in a folder: a soft honey sticky-note, not an alarm */
+.tree__trouble {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 4px 6px 6px calc(26px + var(--depth, 0) * 18px);
+  padding: 6px 10px;
+  border: 2px dashed var(--honey);
+  border-radius: 12px;
+  background: var(--note-warn);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.tree__retry {
+  padding: 2px 10px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+.tree__retry:hover { background: var(--peri-soft); }
+
+/* "Showing 200 of 450 / Show more": sticks to the bottom of the tree while its folder is on screen */
+.tree__more-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 10px 0 2px;
+  background: linear-gradient(transparent, var(--paper) 45%);
+}
+.tree__more {
+  width: calc(100% - 8px - var(--depth, 0) * 18px);
+  margin-left: calc(8px + var(--depth, 0) * 18px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  border: 2.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--butter);
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(var(--drop), 0.18);
+}
+.tree__more:hover { background: var(--honey-light); }
+.tree__more:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(var(--drop), 0.18); }
+.tree__more:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+/* one line each: the count gives way (…) before the button text ever wraps */
+.tree__more-count { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--ink-soft); }
+.tree__more-action { flex: none; padding: 1px 10px; border-radius: 999px; background: var(--paper); font-weight: 800; white-space: nowrap; }
+
+/* ---------- little icons ---------- */
+.file-icon { flex: none; overflow: visible; }
+.file-icon path,
+.file-icon rect,
+.file-icon circle { stroke: var(--line); stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.file-icon__back { fill: var(--tint-deep); }
+.file-icon__front { fill: var(--tint); }
+.file-icon__page { fill: var(--paper); }
+.file-icon__fold { fill: var(--cream); }
+.file-icon__lines { fill: none; stroke: var(--peri) !important; }
+.file-icon__chain { fill: none; }
+.file-icon__shackle { fill: none; }
+.file-icon__body { fill: var(--butter); }
+.file-icon__lid { fill: var(--paper); }
+.file-icon__pupil { fill: var(--peri-dark); }
+
+/* ---------- the editor's notes and cards (editor.css has the rest) ---------- */
+.preview__warning {
+  margin: 0;
+  padding: 6px 12px;
+  border: 2px solid var(--note-warn-line);
+  border-radius: 12px;
+  background: var(--note-warn);
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+.preview__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--bright);
+}
+.preview__body:focus-visible { outline: 3px solid var(--peri-dark); outline-offset: 2px; }
+.preview__gutter,
+.preview__code {
+  margin: 0;
+  padding: 10px 12px;
+  font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  tab-size: 4;
+  white-space: pre;
+}
+.preview__gutter {
+  position: sticky;
+  left: 0;
+  min-height: 100%;
+  padding-right: 10px;
+  border-right: 2px dashed var(--peri-soft);
+  background: var(--cream);
+  color: var(--ink-soft);
+  text-align: right;
+  user-select: none;
+}
+.preview__code { color: var(--ink); }
+.preview__empty { margin: auto; color: var(--ink-soft); font-weight: 700; }
+
+.preview__card {
+  margin: auto;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.preview__card .puppy-face { margin-bottom: 4px; }
+.preview__card-title { margin: 0; font-size: 1.12rem; font-weight: 800; overflow-wrap: anywhere; }
+.preview__card-text { margin: 0; line-height: 1.45; color: var(--ink); }
+.preview__card-text .file-icon { vertical-align: -2px; }
+.preview__card-hint { margin: 0; font-size: 0.85rem; color: var(--ink-soft); }

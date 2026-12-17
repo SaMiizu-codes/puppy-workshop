@@ -1,0 +1,62 @@
+# Puppy Workshop: Windows installer (npm run package:installer) and an unpacked
+# build for checking (npm run package:dir).
+appId: io.github.samiizu-codes.puppy-workshop # never change after the first release: the installer finds an existing install by it
+productName: Puppy Workshop # also the data folder: %APPDATA%\Puppy Workshop
+copyright: Puppy Workshop contributors
+
+# No update feed. The Workshop never updates itself: a new version is a download the person chooses to run, checked against
+# SHA256SUMS.txt. Without this line electron-builder reads the GitHub `repository` in package.json and ships an unused
+# app-update.yml next to the app (nothing reads it); npm run package:check refuses anything but app.asar there.
+publish: null
+
+directories:
+  output: release
+  buildResources: build
+
+# Only the built app. Everything the window needs is bundled into out/, and the
+# engine is Code Puppy itself (installed separately), so no libraries ship.
+files:
+  - out/**
+  - '!out/**/*.map'
+  - package.json
+asar: true
+
+# Developer back doors off in the installed copy, and the app only runs from
+# its own, integrity-checked app.asar. (Development and tests use plain Electron.)
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  enableCookieEncryption: true
+  # Left at Electron's default (on): the window is loaded from file:// inside app.asar.
+  grantFileProtocolExtraPrivileges: true
+  loadBrowserProcessSpecificV8Snapshot: false
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.png
+  executableName: PuppyWorkshop
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false # the wizard
+  perMachine: false # just for the current user (forced in build/installer.nsh)
+  allowElevation: false # never asks for administrator rights
+  packElevateHelper: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Puppy Workshop
+  menuCategory: false
+  uninstallDisplayName: Puppy Workshop
+  deleteAppDataOnUninstall: false # projects, chats and settings survive uninstalling and updates
+  runAfterFinish: true
+  multiLanguageInstaller: false
+  installerLanguages: [en_US]
+  include: build/installer.nsh
+  artifactName: PuppyWorkshop-Setup-${version}.${ext}
+  warningsAsErrors: true

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- The Workshop: a powder-blue doghouse, periwinkle roof and a tiny paw print. -->
+  <!-- Colours come from the app's palette (src/renderer/src/styles.css). -->
+  <!-- Centred: the drawing spans x 10-246, y 64-253, so it moves up 30px (whole pixels keep edges crisp). -->
+  <g transform="translate(0 -30)">
+  <ellipse cx="128" cy="245" rx="100" ry="8" fill="#3d3a5e" opacity="0.14" />
+
+  <!-- walls (the gable hides under the roof) -->
+  <path d="M58 238 V146 L128 96 L198 146 V238 Z" fill="#c9dff8" stroke="#3d3a5e" stroke-width="8" stroke-linejoin="round" />
+  <g stroke="#a9c6ec" stroke-width="4" stroke-linecap="round">
+    <path d="M66 176 H98" /><path d="M158 176 H190" />
+    <path d="M66 206 H98" /><path d="M158 206 H190" />
+  </g>
+
+  <!-- door -->
+  <path d="M104 238 V210 A24 24 0 0 1 152 210 V238 Z" fill="#4b4780" stroke="#3d3a5e" stroke-width="8" stroke-linejoin="round" />
+  <path d="M114 214 A14 14 0 0 1 126 200" fill="none" stroke="#6c6890" stroke-width="4" stroke-linecap="round" />
+
+  <!-- tiny paw print -->
+  <g fill="#dc7f9c">
+    <ellipse cx="128" cy="168" rx="10.5" ry="8.5" />
+    <circle cx="115.5" cy="155" r="4.6" />
+    <circle cx="123.5" cy="148.5" r="4.6" />
+    <circle cx="132.5" cy="148.5" r="4.6" />
+    <circle cx="140.5" cy="155" r="4.6" />
+  </g>
+
+  <!-- roof: ink outline, periwinkle band, soft highlight -->
+  <path d="M30 152 L128 84 L226 152" fill="none" stroke="#3d3a5e" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M30 152 L128 84 L226 152" fill="none" stroke="#8d9ff0" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M40 140 L118 86" fill="none" stroke="#d4dbfa" stroke-width="5" stroke-linecap="round" opacity="0.9" />
+  </g>
+</svg>

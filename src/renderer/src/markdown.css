@@ -1,0 +1,110 @@
+/* ================= Markdown in the puppy's replies =================
+   Readable first, whimsical second: soft blues and periwinkle, chunky ink
+   outlines on code blocks, a little dashed underline on links. */
+
+/* The bubble keeps line breaks for plain text; formatted replies lay
+   themselves out, but a single Enter inside a paragraph still shows as one. */
+.markdown { white-space: normal; }
+.markdown > :first-child { margin-top: 0; }
+.markdown > :last-child { margin-bottom: 0; }
+.markdown p { margin: 0 0 10px; white-space: pre-line; }
+
+.markdown h1, .markdown h2, .markdown h3, .markdown h4, .markdown h5, .markdown h6 {
+  margin: 14px 0 6px;
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--peri-dark);
+}
+.markdown h1 { font-size: 1.3rem; }
+.markdown h2 { font-size: 1.17rem; }
+.markdown h3 { font-size: 1.05rem; }
+.markdown h4, .markdown h5, .markdown h6 { font-size: 1rem; color: var(--ink); }
+.markdown h1, .markdown h2 { padding-bottom: 2px; border-bottom: 2.5px dashed var(--peri-soft); }
+
+.markdown strong { font-weight: 800; }
+.markdown em { font-style: italic; }
+.markdown hr { margin: 12px 0; border: none; border-top: 2.5px dashed var(--powder-deep); }
+
+/* lists, with periwinkle bullets and numbers */
+.markdown ul, .markdown ol { margin: 0 0 10px; padding-left: 24px; }
+.markdown li { margin: 2px 0; }
+.markdown li > p { margin-bottom: 4px; }
+.markdown ul ul, .markdown ol ol, .markdown ul ol, .markdown ol ul { margin-bottom: 0; }
+.markdown li::marker { color: var(--peri-dark); font-weight: 800; }
+
+/* a quote is a little powder-blue note card */
+.markdown blockquote {
+  margin: 0 0 10px;
+  padding: 6px 12px;
+  border-left: 5px solid var(--peri);
+  border-radius: 4px 14px 14px 4px;
+  background: var(--powder);
+  color: var(--ink-soft);
+}
+.markdown blockquote > :last-child { margin-bottom: 0; }
+
+/* inline `code` */
+.markdown code {
+  padding: 1px 6px;
+  border-radius: 7px;
+  background: var(--peri-soft);
+  font-family: Consolas, 'Cascadia Mono', monospace;
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+/* fenced code blocks: a chunky outlined card with a tab for the language */
+.md-code {
+  margin: 4px 0 12px;
+  border: 2.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  overflow: hidden;
+  box-shadow: 0 3px 0 rgba(var(--drop), 0.15);
+}
+.md-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 6px 4px 12px;
+  border-bottom: 2px dashed var(--powder-deep);
+  background: var(--powder);
+}
+.md-code__language { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--peri-dark); }
+.md-code__copy {
+  padding: 2px 12px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.md-code__copy:hover { background: var(--peri-soft); transform: translateY(-1px); }
+.md-code__copy:focus-visible { outline: 3px solid var(--peri-dark); outline-offset: 2px; }
+.md-code__body {
+  margin: 0;
+  padding: 10px 14px;
+  overflow-x: auto;
+  white-space: pre;
+  overflow-wrap: normal;
+  line-height: 1.5;
+}
+.md-code__body code { padding: 0; border-radius: 0; background: none; font-size: 0.85rem; overflow-wrap: normal; }
+
+/* links: periwinkle with a soft dashed underline; plain text if they can't be opened */
+.md-link {
+  color: var(--peri-dark);
+  font-weight: 700;
+  text-decoration: underline dashed var(--peri);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a.md-link:hover { color: var(--ink); background: var(--peri-soft); border-radius: 6px; }
+a.md-link:focus-visible { outline: 3px solid var(--peri-dark); outline-offset: 2px; border-radius: 6px; }
+.md-link--plain { text-decoration: none; color: inherit; font-weight: inherit; }
+.md-picture { font-style: italic; color: var(--ink-soft); }
