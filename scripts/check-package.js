@@ -120,8 +120,17 @@ function launch({ exe = EXE, args = [], env = {} } = {}) {
     /** Force-stop the app and everything it started; returns what it had started. */
     async stop() {
       const below = exitCode === undefined ? descendantsOf(child.pid) : []
-      if (exitCode === undefined) execFileSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'ignore' })
-      await exited
+      let killNote = ''
+      if (exitCode === undefined) {
+        // taskkill reports an error when the app (or something it started) has just gone away by itself; what counts is the result, checked below.
+        try {
+          execFileSync('taskkill', ['/pid', String(child.pid), '/T', '/F'], { stdio: 'pipe', encoding: 'utf8' })
+        } catch (error) {
+          killNote = ` (taskkill said: ${String(error.stderr || error.stdout || error.message).trim()})`
+        }
+      }
+      await Promise.race([exited, sleep(15_000)])
+      assert.ok(exitCode !== undefined, `the app itself is stopped${killNote}`)
       await sleep(1000)
       const survivors = below.filter(({ pid }) => isAlive(pid))
       assert.deepEqual(survivors, [], 'nothing it started is left running')
