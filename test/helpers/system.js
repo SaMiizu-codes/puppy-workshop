@@ -11,7 +11,7 @@ export const CODE_PUPPY_PYTHON = path.join(process.env.APPDATA ?? '', 'uv', 'too
 
 /** The terminal's puppy.cfg, as a fingerprint (never printed or copied). */
 export const TERMINAL_CONFIG = path.join(os.homedir(), '.code_puppy', 'puppy.cfg')
-export const fingerprintFile = (file) => createHash('sha256').update(readFileSync(file)).digest('hex')
+export const fingerprintFile = (file) => (existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex') : 'absent')
 
 /**
  * A folder's names, sizes and modified times (contents are never read), to
